@@ -36,6 +36,17 @@ fun main() {
     println(String.format("%-20s S/ %8.2f", "TOTAL A PAGAR:", total))
     println("=========================================")
 
+    val masCaro = carrito.maxByOrNull { it.precio }
+    if (masCaro != null) {
+        println("Producto mas caro: ${masCaro.nombre} " +
+                String.format("(S/ %.2f)", masCaro.precio))
+    }
+
+    val dsct = calcularDescuento(total)
+    val totalDsct = total - dsct
+    println(String.format("%-20s S/ %8.2f", "Descuento:", dsct))
+    println(String.format("%-20s S/ %8.2f", "TOTAL CON DESCUENTO:", totalDsct))
+
 }
 fun calcularSubtotal(productos: List<Producto>): Double {
     var subtotal = 0.0
@@ -61,4 +72,11 @@ fun mostrarDetalle(productos: List<Producto>) {
         a++
     }
     println("---------------------------------------")
+}
+fun calcularDescuento(total: Double): Double {
+    return when {
+        total > 5000 -> total * 0.10
+        total > 3000 -> total * 0.05
+        else -> 0.0
+    }
 }
