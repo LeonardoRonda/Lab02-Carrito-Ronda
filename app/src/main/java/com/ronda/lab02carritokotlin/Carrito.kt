@@ -1,53 +1,71 @@
 package com.ronda.lab02carritokotlin
 
+import java.security.KeyStore
+
 data class Producto(
     val nombre: String,
     val precio: Double,
     val cantidad: Int
 )
 fun main() {
-    println("=========================================")
-    println(" CARRITO DE COMPRAS - TIENDA TECSUP ")
-    println("=========================================")
 
-    val nombreCliente = "Leonardo Ronda"
+    println("Escribe el nombre del cliente")
+    val nombreCliente = readln()
     val carrito = mutableListOf<Producto>()
-    println("Cliente: $nombreCliente")
-    println()
 
-    carrito.add(Producto("Macbook air", 4500.0, 1))
-    carrito.add(Producto("Samsung S25", 4390.0, 2))
-    carrito.add(Producto("Ipad mini", 2500.0, 1))
-    carrito.add(Producto("Bateria portatil Ugreen 50 000 mA", 345.5, 2))
+    var opcion: Int
 
-    for (producto in carrito) {
-        println("Producto agregado: ${producto.nombre}")
-    }
+    do {
+        println("1. Agregar producto")
+        println("2. Imprimir boleta")
+        println("3. Salir")
+        print("Selecciona una opción: ")
+        opcion = readln().toIntOrNull() ?: 0
+        if (opcion == 1) {
+            println("Ingresa el nombre del producto: ")
+            val nombreP = readln()
+            println("Ingresa el precio: ")
+            val precioP = readln().toDouble()
+            println("Ingresa la cantidad: ")
+            val cantidadP = readln().toInt()
+            carrito.add(Producto(nombreP, precioP, cantidadP))
+        } else {
+            println("=========================================")
+            println(" CARRITO DE COMPRAS - TIENDA TECSUP ")
+            println("=========================================")
 
-    val sub = calcularSubtotal(carrito)
-    val i = calcularIGV(sub)
-    val total = calcularTotal(sub,i)
+            println("Cliente: $nombreCliente")
+            println()
+
+            val sub = calcularSubtotal(carrito)
+            val i = calcularIGV(sub)
+            val total = calcularTotal(sub,i)
 
 
-    mostrarDetalle( carrito)
-    println(String.format("%-20s %d", "Cantidad de productos:", carrito.size))
-    println(String.format("%-20s S/ %8.2f", "Subtotal:", sub))
-    println(String.format("%-20s S/ %8.2f", "IGV:", i))
-    println(String.format("%-20s S/ %8.2f", "TOTAL A PAGAR:", total))
-    println("=========================================")
+            mostrarDetalle( carrito)
+            println(String.format("%-20s %d", "Cantidad de productos:", carrito.size))
+            println(String.format("%-20s S/ %8.2f", "Subtotal:", sub))
+            println(String.format("%-20s S/ %8.2f", "IGV:", i))
+            println(String.format("%-20s S/ %8.2f", "TOTAL A PAGAR:", total))
+            println("=========================================")
 
-    val masCaro = carrito.maxByOrNull { it.precio }
-    if (masCaro != null) {
-        println("Producto mas caro: ${masCaro.nombre} " +
-                String.format("(S/ %.2f)", masCaro.precio))
-    }
+            val masCaro = carrito.maxByOrNull { it.precio }
+            if (masCaro != null) {
+                println("Producto mas caro: ${masCaro.nombre} " +
+                        String.format("(S/ %.2f)", masCaro.precio))
+            }
 
-    val dsct = calcularDescuento(total)
-    val totalDsct = total - dsct
-    println(String.format("%-20s S/ %8.2f", "Descuento:", dsct))
-    println(String.format("%-20s S/ %8.2f", "TOTAL CON DESCUENTO:", totalDsct))
+            val dsct = calcularDescuento(total)
+            val totalDsct = total - dsct
+            println(String.format("%-20s S/ %8.2f", "Descuento:", dsct))
+            println(String.format("%-20s S/ %8.2f", "TOTAL CON DESCUENTO:", totalDsct))
 
+
+        }
+    } while (opcion != 3) // Se repite hasta que el usuario marque 3
 }
+
+
 fun calcularSubtotal(productos: List<Producto>): Double {
     var subtotal = 0.0
     for (p in productos) {
