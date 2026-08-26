@@ -22,6 +22,31 @@ fun main() {
 
     for (producto in carrito) {
         println("Producto agregado: ${producto.nombre}")
+        println("Precio: S/${producto.precio}  Cant: ${producto.cantidad}")
     }
 
+    val sub = calcularSubtotal(carrito)
+    val i = calcularIGV(sub)
+    val total = calcularTotal(sub,i)
+
+    println("=========================================")
+    println("Subtotal: S/ $sub")
+    println("IGV (18%). S/ $i")
+    println("TOTAL : S/ $total")
+    println("=========================================")
+
+}
+fun calcularSubtotal(productos: List<Producto>): Double {
+    var subtotal = 0.0
+    for (p in productos) {
+        subtotal += p.precio * p.cantidad
+    }
+    return subtotal
+}
+fun calcularIGV(subtotal: Double): Double {
+    val igv = subtotal * 0.18
+    return igv
+}
+fun calcularTotal(subtotal: Double, igv: Double): Double {
+    return subtotal + igv
 }
