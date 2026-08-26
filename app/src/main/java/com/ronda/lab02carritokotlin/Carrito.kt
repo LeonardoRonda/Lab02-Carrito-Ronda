@@ -22,17 +22,18 @@ fun main() {
 
     for (producto in carrito) {
         println("Producto agregado: ${producto.nombre}")
-        println("Precio: S/${producto.precio}  Cant: ${producto.cantidad}")
     }
 
     val sub = calcularSubtotal(carrito)
     val i = calcularIGV(sub)
     val total = calcularTotal(sub,i)
 
-    println("=========================================")
-    println("Subtotal: S/ $sub")
-    println("IGV (18%). S/ $i")
-    println("TOTAL : S/ $total")
+
+    mostrarDetalle( carrito)
+    println(String.format("%-20s %d", "Cantidad de productos:", carrito.size))
+    println(String.format("%-20s S/ %8.2f", "Subtotal:", sub))
+    println(String.format("%-20s S/ %8.2f", "IGV:", i))
+    println(String.format("%-20s S/ %8.2f", "TOTAL A PAGAR:", total))
     println("=========================================")
 
 }
@@ -49,4 +50,15 @@ fun calcularIGV(subtotal: Double): Double {
 }
 fun calcularTotal(subtotal: Double, igv: Double): Double {
     return subtotal + igv
+}
+
+fun mostrarDetalle(productos: List<Producto>) {
+    println("--------- DETALLE DEL CARRITO ---------")
+    var a = 1
+    for (p in productos) {
+        val importe = p.precio * p.cantidad
+        println(String.format("%d. %-20s x%d S/ %8.2f", a, p.nombre, p.cantidad, importe))
+        a++
+    }
+    println("---------------------------------------")
 }
